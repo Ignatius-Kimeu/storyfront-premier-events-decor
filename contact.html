@@ -163,7 +163,9 @@ section.alt{background:var(--charcoal);}
 }
 
 /* FULL GALLERY GRID */
-.gal-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px;}
+.gal-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
+@media(min-width:640px){ .gal-grid{grid-template-columns:repeat(3,1fr);} }
+@media(min-width:900px){ .gal-grid{grid-template-columns:repeat(4,1fr);} }
 .gal-grid figure{margin:0; position:relative; overflow:hidden;}
 .gal-grid img{aspect-ratio:4/5; object-fit:cover; width:100%; transition:transform .5s ease;}
 .gal-grid figure:hover img{transform:scale(1.06);}
@@ -171,9 +173,12 @@ section.alt{background:var(--charcoal);}
   position:absolute; left:0; right:0; bottom:0; padding:12px 14px;
   background:linear-gradient(0deg, rgba(0,0,0,0.78), transparent);
   font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold-light);
-  opacity:0; transition:opacity .3s ease;
+  opacity:1;
 }
-.gal-grid figure:hover figcaption{opacity:1;}
+@media(hover:hover){
+  .gal-grid figcaption{opacity:0; transition:opacity .3s ease;}
+  .gal-grid figure:hover figcaption{opacity:1;}
+}
 
 /* SERVICES PAGE CATEGORY ROWS */
 .svc-row{display:grid; grid-template-columns:1fr; gap:36px; align-items:center; padding:44px 0; border-bottom:1px solid var(--line);}
