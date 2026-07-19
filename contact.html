@@ -152,9 +152,9 @@ section.alt{background:var(--charcoal);}
 .strip{display:flex; gap:16px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory;}
 .strip::-webkit-scrollbar{height:5px;}
 .strip::-webkit-scrollbar-thumb{background:var(--gold-deep);}
-.strip figure{margin:0; flex:0 0 78%; max-width:320px; scroll-snap-align:start; position:relative; overflow:hidden;}
+.strip figure{margin:0; flex:0 0 78%; max-width:320px; scroll-snap-align:start; position:relative; overflow:hidden; padding-top:97.5%;}
 @media(min-width:640px){ .strip figure{flex-basis:32%;} }
-.strip img{aspect-ratio:4/5; object-fit:cover; width:100%; transition:transform .5s ease;}
+.strip img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
 .strip figure:hover img{transform:scale(1.05);}
 .strip figcaption{
   position:absolute; left:0; right:0; bottom:0; padding:14px 16px 10px;
@@ -166,8 +166,8 @@ section.alt{background:var(--charcoal);}
 .gal-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px;}
 @media(min-width:640px){ .gal-grid{grid-template-columns:repeat(3,1fr);} }
 @media(min-width:900px){ .gal-grid{grid-template-columns:repeat(4,1fr);} }
-.gal-grid figure{margin:0; position:relative; overflow:hidden;}
-.gal-grid img{aspect-ratio:4/5; object-fit:cover; width:100%; transition:transform .5s ease;}
+.gal-grid figure{margin:0; position:relative; overflow:hidden; padding-top:125%;}
+.gal-grid img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
 .gal-grid figure:hover img{transform:scale(1.06);}
 .gal-grid figcaption{
   position:absolute; left:0; right:0; bottom:0; padding:12px 14px;
@@ -190,7 +190,9 @@ section.alt{background:var(--charcoal);}
 .svc-img{display:flex; gap:12px;}
 .svc-img img{border:1px solid var(--line);}
 .svc-img.single img{width:100%;}
-.svc-img.dual img{width:50%; aspect-ratio:3/4; object-fit:cover;}
+.svc-img.dual{align-items:stretch;}
+.svc-img.dual .img-box{position:relative; overflow:hidden; width:50%; padding-top:133.33%; border:1px solid var(--line);}
+.svc-img.dual .img-box img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:none;}
 
 /* REVIEWS */
 .reviews-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:26px;}
